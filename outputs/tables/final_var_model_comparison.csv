@@ -1,0 +1,5 @@
+model_label,alpha,actual_violation_rate,nominal_violation_rate,absolute_violation_rate_error,kupiec_p_value,conclusion
+"EGARCH(1,1,1)",0.01,0.012552301255230125,0.01,0.002552301255230125,0.7028854926568644,No failed forecasts; VaR is optimistic relative to the nominal level. Kupiec test does not reject unconditional coverage.
+"GARCH(1,1)",0.01,0.016736401673640166,0.01,0.006736401673640166,0.3398523951826038,No failed forecasts; VaR is optimistic relative to the nominal level. Kupiec test does not reject unconditional coverage.
+"EGARCH(1,1,1)",0.05,0.058577405857740586,0.05,0.008577405857740583,0.5531554605939658,No failed forecasts; VaR is optimistic relative to the nominal level. Kupiec test does not reject unconditional coverage.
+"GARCH(1,1)",0.05,0.058577405857740586,0.05,0.008577405857740583,0.5531554605939658,No failed forecasts; VaR is optimistic relative to the nominal level. Kupiec test does not reject unconditional coverage.

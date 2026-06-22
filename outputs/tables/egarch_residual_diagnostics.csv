@@ -1,0 +1,13 @@
+model_name,diagnostic_type,lag,statistic,p_value
+"EGARCH(1,1,1)",Ljung-Box standardized residuals,5,0.8768960106800923,0.9718716806528688
+"EGARCH(1,1,1)",Ljung-Box standardized residuals,10,8.34737753814801,0.5949456185253723
+"EGARCH(1,1,1)",Ljung-Box standardized residuals,15,12.319843930205602,0.6546757589476107
+"EGARCH(1,1,1)",Ljung-Box standardized residuals,20,16.404379144126928,0.6912416620984169
+"EGARCH(1,1,1)",Ljung-Box squared standardized residuals,5,14.82580891512456,0.01113314539015187
+"EGARCH(1,1,1)",Ljung-Box squared standardized residuals,10,20.157972031563403,0.02779345034165984
+"EGARCH(1,1,1)",Ljung-Box squared standardized residuals,15,22.858641424752072,0.08718762506671889
+"EGARCH(1,1,1)",Ljung-Box squared standardized residuals,20,27.343568383453988,0.1258717277039351
+"EGARCH(1,1,1)",ARCH LM standardized residuals,5,15.050000601468733,0.010150816006983377
+"EGARCH(1,1,1)",ARCH LM standardized residuals,10,22.69283974059382,0.011938935960928543
+"EGARCH(1,1,1)",ARCH LM standardized residuals,15,27.001104697689073,0.02872735073354712
+"EGARCH(1,1,1)",ARCH LM standardized residuals,20,32.1619581424259,0.04160284270024508

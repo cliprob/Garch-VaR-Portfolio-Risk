@@ -1,0 +1,2 @@
+model_name,model_type,p,q,distribution,converged,convergence_flag,convergence_status,loglikelihood,AIC,BIC,n_observations,parameters,o,used_fallback
+"EGARCH(1,1,1)",EGARCH,1,1,Student-t,True,0,converged,-1652.619859366234,3317.239718732468,3346.552776752677,978,mu=0.111674; omega=0.006791; alpha[1]=0.097284; gamma[1]=-0.005717; beta[1]=0.992445; nu=7.893924,1,False

@@ -1,0 +1,2 @@
+selected_model_name,p,o,q,distribution,AIC,BIC,selection_reason
+"EGARCH(1,1,1)",1,1,1,Student-t,3317.239718732468,3346.552776752677,"Selected EGARCH(1,1,1) because it has the lowest BIC among converged EGARCH models; AIC and residual diagnostics were reviewed as secondary checks."

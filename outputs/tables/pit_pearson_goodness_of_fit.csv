@@ -1,0 +1,9 @@
+model_label,distribution,groups,statistic,df,p_value,interpretation
+"GARCH(1,1)",Student-t (nu=7.7994),20,21.468302658486706,19,0.3115106805614457,No strong evidence against the fitted innovation distribution.
+"GARCH(1,1)",Student-t (nu=7.7994),30,26.662576687116566,29,0.5899043882022158,No strong evidence against the fitted innovation distribution.
+"GARCH(1,1)",Student-t (nu=7.7994),40,44.331288343558285,39,0.25690946139957965,No strong evidence against the fitted innovation distribution.
+"GARCH(1,1)",Student-t (nu=7.7994),50,47.97137014314929,49,0.5148041442424985,No strong evidence against the fitted innovation distribution.
+"EGARCH(1,1,1)",Student-t (nu=7.8939),20,23.922290388548053,19,0.19915010607531042,No strong evidence against the fitted innovation distribution.
+"EGARCH(1,1,1)",Student-t (nu=7.8939),30,31.141104294478524,29,0.35880275542321244,No strong evidence against the fitted innovation distribution.
+"EGARCH(1,1,1)",Student-t (nu=7.8939),40,42.286298568507156,39,0.3309845406418043,No strong evidence against the fitted innovation distribution.
+"EGARCH(1,1,1)",Student-t (nu=7.8939),50,53.0838445807771,49,0.3196952470491615,No strong evidence against the fitted innovation distribution.

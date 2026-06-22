@@ -1,0 +1,2 @@
+selected_model_name,p,q,distribution,AIC,BIC,selection_reason
+"GARCH(1,1)",1,1,Student-t,3316.0903550720013,3340.5179034221756,"Selected GARCH(1,1) because it has the lowest BIC among converged models; AIC and residual diagnostics were reviewed as secondary checks."

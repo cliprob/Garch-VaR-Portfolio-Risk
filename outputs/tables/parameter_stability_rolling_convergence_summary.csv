@@ -1,0 +1,3 @@
+model_label,total_windows,converged_windows,non_converged_windows,windows_with_warnings
+"EGARCH(1,1,1)",6,5,1,1
+"GARCH(1,1)",6,6,0,0

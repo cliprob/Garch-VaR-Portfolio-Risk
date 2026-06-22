@@ -1,0 +1,2 @@
+outer_merged_price_rows,synchronized_price_rows,rows_dropped_by_common_calendar,rows_retained_percentage,missing_values_in_synchronized_prices,first_synchronized_date,last_synchronized_date
+1856,1237,619,66.64870689655173,0,2020-04-01,2025-04-30

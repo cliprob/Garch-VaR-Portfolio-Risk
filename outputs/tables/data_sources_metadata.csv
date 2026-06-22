@@ -1,0 +1,6 @@
+asset_type,preferred_instrument,clean_name,asset_name,selected_source,selected_ticker,first_date,last_date,n_observations
+Equity index,NASDAQ-100,NASDAQ100,NASDAQ100,direct_stooq_csv,^NDX,2020-04-01,2025-04-30,1277
+Company stock,ORLEN,ORLEN,ORLEN,direct_stooq_csv,PKN,2020-04-01,2025-04-30,1272
+Currency pair,GBP/USD,GBPUSD,GBPUSD,direct_stooq_csv,GBPUSD,2020-04-01,2025-04-30,1313
+Commodity,Spot gold quoted in USD per troy ounce,XAUUSD,XAUUSD,direct_stooq_csv,XAUUSD,2020-04-01,2025-04-30,1311
+Cryptocurrency,Ethereum,ETH,ETH,direct_stooq_csv,ETH.V,2020-04-01,2025-04-30,1856

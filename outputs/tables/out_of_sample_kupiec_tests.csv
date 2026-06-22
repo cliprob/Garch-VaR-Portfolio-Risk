@@ -1,0 +1,5 @@
+model_label,alpha,n_forecasts,actual_violations,expected_violations,actual_violation_rate,LR_uc,p_value,interpretation
+"EGARCH(1,1,1)",0.01,239,3,2.39,0.012552301255230125,0.1454875196157559,0.7028854926568644,Do not reject unconditional coverage at 5%.
+"EGARCH(1,1,1)",0.05,239,14,11.950000000000001,0.058577405857740586,0.3516945318636857,0.5531554605939658,Do not reject unconditional coverage at 5%.
+"GARCH(1,1)",0.01,239,4,2.39,0.016736401673640166,0.9109880525021268,0.3398523951826038,Do not reject unconditional coverage at 5%.
+"GARCH(1,1)",0.05,239,14,11.950000000000001,0.058577405857740586,0.3516945318636857,0.5531554605939658,Do not reject unconditional coverage at 5%.

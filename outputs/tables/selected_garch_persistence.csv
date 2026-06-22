@@ -1,0 +1,2 @@
+selected_model_name,sum_alpha,sum_beta,persistence,interpretation
+"GARCH(1,1)",0.04100400086855005,0.9525411298666683,0.9935451307352183,Volatility is highly persistent and close to the stationarity boundary.

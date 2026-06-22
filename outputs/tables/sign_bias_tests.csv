@@ -1,0 +1,15 @@
+model_label,diagnostic,statistic_type,statistic,p_value,interpretation
+"GARCH(1,1)",Sign Bias,coefficient,-0.061775544072887024,0.7401555154999714,No statistically significant remaining sign or size bias.
+"GARCH(1,1)",Sign Bias,t-statistic,-0.33174201304256595,0.7401555154999714,No statistically significant remaining sign or size bias.
+"GARCH(1,1)",Negative Size Bias,coefficient,-0.18661475894191848,0.15669413571847549,No statistically significant remaining sign or size bias.
+"GARCH(1,1)",Negative Size Bias,t-statistic,-1.417372639492109,0.15669413571847549,No statistically significant remaining sign or size bias.
+"GARCH(1,1)",Positive Size Bias,coefficient,-0.16549653695776734,0.20921719120666254,No statistically significant remaining sign or size bias.
+"GARCH(1,1)",Positive Size Bias,t-statistic,-1.2565528221446238,0.20921719120666254,No statistically significant remaining sign or size bias.
+"GARCH(1,1)",Joint Sign Bias Test,F-statistic,2.2238658545293597,0.0838479833066532,No statistically significant joint evidence of remaining asymmetric effects.
+"EGARCH(1,1,1)",Sign Bias,coefficient,-0.09673817037405617,0.6086805483813972,No statistically significant remaining sign or size bias.
+"EGARCH(1,1,1)",Sign Bias,t-statistic,-0.512123854711968,0.6086805483813972,No statistically significant remaining sign or size bias.
+"EGARCH(1,1,1)",Negative Size Bias,coefficient,-0.17792033343608854,0.18773587697853542,No statistically significant remaining sign or size bias.
+"EGARCH(1,1,1)",Negative Size Bias,t-statistic,-1.3182330577445254,0.18773587697853542,No statistically significant remaining sign or size bias.
+"EGARCH(1,1,1)",Positive Size Bias,coefficient,-0.18057191860143196,0.17134655193628182,No statistically significant remaining sign or size bias.
+"EGARCH(1,1,1)",Positive Size Bias,t-statistic,-1.368899717198189,0.17134655193628182,No statistically significant remaining sign or size bias.
+"EGARCH(1,1,1)",Joint Sign Bias Test,F-statistic,1.9316877626302638,0.12277351354001309,No statistically significant joint evidence of remaining asymmetric effects.

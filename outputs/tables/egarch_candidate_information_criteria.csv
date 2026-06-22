@@ -1,0 +1,5 @@
+model_name,model_type,p,o,q,distribution,converged,convergence_flag,convergence_status,loglikelihood,AIC,BIC,n_observations,parameters
+"EGARCH(1,1,1)",EGARCH,1,1,1,Student-t,True,0,converged,-1652.619859366234,3317.239718732468,3346.552776752677,978,mu=0.111674; omega=0.006791; alpha[1]=0.097284; gamma[1]=-0.005717; beta[1]=0.992445; nu=7.893924
+"EGARCH(1,1,2)",EGARCH,1,1,2,Student-t,True,0,converged,-1652.6198596842544,3319.2397193685088,3353.4382870587524,978,mu=0.111676; omega=0.006794; alpha[1]=0.097284; gamma[1]=-0.005724; beta[1]=0.992442; beta[2]=0.000000; nu=7.893267
+"EGARCH(2,1,1)",EGARCH,2,1,1,Student-t,True,0,converged,-1652.5155795090523,3319.0311590181045,3353.229726708348,978,mu=0.111626; omega=0.007268; alpha[1]=0.063331; alpha[2]=0.038213; gamma[1]=-0.006085; beta[1]=0.991872; nu=7.849067
+"EGARCH(2,1,2)",EGARCH,2,1,2,Student-t,True,0,converged,-1651.3827246851133,3318.7654493702266,3357.849526730505,978,mu=0.117013; omega=0.012799; alpha[1]=0.018286; alpha[2]=0.158305; gamma[1]=-0.015027; beta[1]=0.282027; beta[2]=0.703642; nu=7.623979

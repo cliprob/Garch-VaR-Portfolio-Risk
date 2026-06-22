@@ -1,0 +1,4 @@
+sample_name,first_date,last_date,number_of_observations
+full_available_sample,2020-04-02,2025-04-30,1236
+in_sample,2020-05-04,2024-04-30,978
+out_of_sample,2024-05-02,2025-04-30,239

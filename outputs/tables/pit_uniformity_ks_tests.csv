@@ -1,0 +1,3 @@
+model_label,distribution,statistic,p_value,interpretation
+"GARCH(1,1)",Student-t (nu=7.7994),0.022981864079411607,0.6710654109520064,No strong KS evidence against PIT uniformity.
+"EGARCH(1,1,1)",Student-t (nu=7.8939),0.023722525487570312,0.6320024957633172,No strong KS evidence against PIT uniformity.

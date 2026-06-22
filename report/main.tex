@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\DeclareMathOperator{\VaR}{VaR}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+\title{Estimating Value-at-Risk of an Equally Weighted Portfolio with GARCH-Family Models}
+\author{Robert Mazurczak}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+The aim of this project is to estimate Value-at-Risk (VaR) for an equally weighted portfolio using two GARCH-family models. The portfolio contains five financial instruments: NASDAQ-100 as the equity index, ORLEN as the company stock, GBP/USD as the currency pair, XAU/USD as a spot gold commodity proxy, and Ethereum as the cryptocurrency other than Bitcoin. Each component receives a constant weight of 20 percent.
+
+The in-sample period runs from 2020-05-01 to 2024-04-30. The out-of-sample period runs from 2024-05-01 to 2025-04-30. The selected models are a standard GARCH(1,1) model with Student-t innovations and an EGARCH(1,1,1) model with Student-t innovations. Out-of-sample VaR is evaluated using a rolling walk-forward approach: for each forecast date, the model is fitted only on observations available before that date.
+
+\section{Data and Portfolio Construction}
+
+The data were downloaded from Stooq using direct CSV downloads. The final synchronized dataset is based on a common observed-date calendar. This is necessary because the five instruments trade on different calendars: Ethereum trades every day, while traditional markets such as NASDAQ-100 and ORLEN do not trade on weekends and some holidays. Keeping only dates with all five observed prices avoids artificial price imputation and avoids creating fake zero returns for closed markets. The synchronized price calendar contains 1237 observations, which produces 1236 full-sample portfolio returns, including 978 in-sample returns and 239 out-of-sample returns.
+
+\begin{table}[H]
+\centering
+\caption{Portfolio components}
+\begin{tabular}{llll}
+\toprule
+Instrument & Category & Stooq ticker & Role in portfolio \\
+\midrule
+NASDAQ-100 & Equity index & \texttt{\textasciicircum{}NDX} & Equity market exposure \\
+ORLEN & Company stock & \texttt{PKN} & Single-stock exposure \\
+GBP/USD & Currency pair & \texttt{GBPUSD} & Foreign exchange exposure \\
+XAU/USD & Commodity proxy & \texttt{XAUUSD} & Spot gold in USD per troy ounce \\
+Ethereum & Cryptocurrency & \texttt{ETH.V} & Non-BTC crypto exposure \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Simple returns are first computed for each asset:
+\[
+R_{i,t} = \frac{P_{i,t}}{P_{i,t-1}} - 1 .
+\]
+The equally weighted portfolio simple return is then:
+\[
+R_{p,t} = \sum_{i=1}^{5} w_i R_{i,t}, \quad w_i = 0.2 .
+\]
+Finally, the portfolio simple return is transformed into the portfolio log-return:
+\[
+r_{p,t} = \log(1 + R_{p,t}) .
+\]
+Simple returns are used for aggregation because portfolio weights apply to investment returns. The resulting portfolio simple return is then converted to a log-return for volatility modeling and VaR estimation.
+
+\section{Stylized Facts}
+
+The in-sample portfolio return series displays standard stylized facts of financial returns. Volatility is clustered: large return movements tend to be followed by further large movements, while calmer periods also persist. The return distribution is heavy-tailed relative to the normal distribution. The Jarque-Bera test rejects normality, and squared returns show strong serial dependence. These findings motivate the use of GARCH-family models with Student-t innovations.
+
+\begin{table}[H]
+\centering
+\caption{Selected stylized-fact diagnostics for in-sample portfolio log-returns}
+\begin{tabular}{lll}
+\toprule
+Diagnostic & Value & Interpretation \\
+\midrule
+Observations & 978 & In-sample portfolio returns \\
+Skewness & -0.0230 & Approximately symmetric center \\
+Excess kurtosis & 2.6560 & Leptokurtic distribution \\
+Jarque-Bera statistic & 283.3066 & Normality rejected \\
+Jarque-Bera p-value & $<0.001$ & Strong evidence against normality \\
+Ljung-Box p-value, returns lag 20 & 0.2557 & No strong linear autocorrelation \\
+Ljung-Box p-values, squared returns & $<0.001$ & Strong volatility dependence \\
+ARCH LM p-values, lags 5--20 & $<0.001$ & ARCH effects present \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_returns_volatility_clustering.png}
+\caption{In-sample portfolio log-returns and 20-observation rolling standard deviation.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_distribution_returns.png}
+\caption{Distributional diagnostics: histogram with normal overlay and QQ-plot.}
+\end{figure}
+
+\section{GARCH-Family Model Estimation}
+
+Standard GARCH candidates were estimated for all combinations \(p,q \in \{1,2,3\}\), using Student-t innovations. This gives a compact but sufficiently broad grid of nine models. Student-t errors were used because the stylized-facts analysis indicated heavy tails and strong rejection of normality.
+
+The best simple GARCH specification was selected primarily by BIC, with AIC and residual diagnostics used as additional checks. The selected simple model is GARCH(1,1)-t. The EGARCH grid used \(p,q \in \{1,2\}\) with one asymmetric term, \(o=1\), and Student-t innovations. The selected EGARCH specification is EGARCH(1,1,1)-t.
+
+\begin{table}[H]
+\centering
+\caption{Selected GARCH-family models}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Type/order & Distribution & Loglik. & AIC & BIC \\
+\midrule
+GARCH(1,1)-t & GARCH(1,1) & Student-t & -1653.0452 & 3316.0904 & 3340.5179 \\
+EGARCH(1,1,1)-t & EGARCH(1,1,1) & Student-t & -1652.6199 & 3317.2397 & 3346.5528 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In a GARCH model, \(\omega\) is the variance intercept, \(\alpha\) measures the short-run reaction of volatility to new shocks, and \(\beta\) measures volatility persistence. For the selected GARCH(1,1)-t model, \(\alpha_1=0.0410\), \(\beta_1=0.9525\), and \(\alpha_1+\beta_1=0.9935\), indicating highly persistent volatility. The Student-t degrees-of-freedom parameter is \(\nu=7.7993\), which is consistent with heavier tails than the normal distribution.
+
+In EGARCH, the variance equation is written in logarithmic variance form. The parameter \(\gamma\) captures asymmetry or leverage effects. For the selected EGARCH(1,1,1)-t model, \(\gamma_1=-0.0057\) with p-value 0.7002. This does not provide strong statistical evidence of asymmetric volatility response in this portfolio. The simpler GARCH(1,1)-t model is therefore more parsimonious and is also supported by stronger in-sample residual and stability diagnostics.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_conditional_volatility_comparison.png}
+\caption{Annualized conditional standard deviation estimated by the selected GARCH and EGARCH models.}
+\end{figure}
+
+\section{Model Diagnostics}
+
+The diagnostic analysis combines standard residual checks and transparent Python substitutes for diagnostics often reported automatically by the \texttt{rugarch} package in R. In \texttt{rugarch}, Nyblom, Sign Bias, Adjusted Pearson, and News Impact diagnostics are available directly. In this Python implementation, similar diagnostic information is obtained using split-sample and rolling-refit parameter stability checks as a Nyblom-like substitute, an Engle-Ng style sign-bias regression, PIT-based Pearson goodness-of-fit checks, and manually computed News Impact Curves. These should be interpreted as transparent substitutes, not as exact copies of the \texttt{rugarch} tests.
+
+\begin{table}[H]
+\centering
+\caption{Compact diagnostics for selected models. The reported Ljung--Box and ARCH LM values are minimum p-values across the inspected lag set.}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Model & LB resid. & LB sq. resid. & ARCH LM & Sign bias & PIT GoF & Rolling \\
+\midrule
+GARCH(1,1)-t & 0.6053 & 0.0689 & 0.0657 & 0.0838 & 0.2569 & 6/6, no warnings \\
+EGARCH(1,1,1)-t & 0.5949 & 0.0111 & 0.0102 & 0.1228 & 0.1992 & 5/6, one warning \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The selected GARCH model leaves no strong evidence of remaining linear autocorrelation, squared-residual autocorrelation, or ARCH effects at the 5 percent level. The selected EGARCH model also removes ordinary residual autocorrelation, but the squared-residual and ARCH LM diagnostics are weaker. The Sign Bias tests do not indicate statistically significant remaining asymmetric effects for either selected model. PIT-Pearson p-values do not reject the fitted Student-t innovation distributions.
+The closest GARCH diagnostic p-values are slightly above the 5 percent level, so the model is acceptable at the conventional 5 percent threshold, although the result should still be interpreted cautiously.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig_news_impact_curves.png}
+\caption{News Impact Curves for the selected GARCH and EGARCH models.}
+\end{figure}
+
+The GARCH News Impact Curve is symmetric by construction. The EGARCH curve may appear slightly asymmetric, but the estimated asymmetry parameter is not statistically significant. Therefore, the figure should not be interpreted as strong evidence of leverage effects. The rolling-refit summary also indicates weaker numerical stability for EGARCH, because one of six EGARCH rolling refits produced a warning or non-convergence.
+
+\section{Value-at-Risk Estimation}
+
+VaR is treated as a lower-tail return threshold. A violation occurs when
+\[
+r_t < \VaR_{\alpha,t}.
+\]
+Under this return-threshold convention, VaR is usually negative. A positive loss VaR can be reported as \(-\VaR_{\alpha,t}\). For the fitted Student-t GARCH-family models, the one-step VaR forecast is:
+\[
+\VaR_{\alpha,t} = \mu_t + \sigma_t q_{\alpha},
+\]
+where \(\mu_t\) is the conditional mean forecast, \(\sigma_t\) is the conditional standard deviation forecast, and \(q_{\alpha}\) is the appropriate standardized Student-t lower-tail quantile.
+
+Out-of-sample VaR is evaluated using a rolling walk-forward approach. For each date \(t\) in the out-of-sample period, the model is re-estimated using only observations before \(t\). The resulting one-step-ahead VaR is then compared with the realized portfolio return.
+
+\begin{table}[H]
+\centering
+\caption{Out-of-sample VaR backtesting results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & VaR level & Forecasts & Expected viol. & Actual viol. & Actual viol. rate & Kupiec p-value \\
+\midrule
+GARCH(1,1)-t & 1\% & 239 & 2.39 & 4 & 1.6736\% & 0.3399 \\
+GARCH(1,1)-t & 5\% & 239 & 11.95 & 14 & 5.8577\% & 0.5532 \\
+EGARCH(1,1,1)-t & 1\% & 239 & 2.39 & 3 & 1.2552\% & 0.7029 \\
+EGARCH(1,1,1)-t & 5\% & 239 & 11.95 & 14 & 5.8577\% & 0.5532 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Both models produce slightly more VaR violations than nominally expected. This suggests mild risk underestimation. However, the Kupiec unconditional coverage tests do not reject correct VaR coverage at conventional significance levels. EGARCH has a slight advantage at the 1 percent VaR level, with three violations compared with four for GARCH. At the 5 percent level, both models produce the same number of violations. Therefore, the results do not support a strong claim that EGARCH dominates GARCH.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.92\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_oos_var_5pct.png}
+    \caption{5\% VaR}
+\end{subfigure}
+
+\vspace{0.4em}
+
+\begin{subfigure}{0.92\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_oos_var_1pct.png}
+    \caption{1\% VaR}
+\end{subfigure}
+\caption{Out-of-sample portfolio returns and rolling VaR thresholds.}
+\end{figure}
+
+\section{Conclusion}
+
+The equally weighted portfolio displays volatility clustering, heavy tails, rejection of normality, autocorrelation in squared returns, and ARCH effects. These findings support the use of GARCH-family volatility models with Student-t innovations.
+
+The selected simple model is GARCH(1,1)-t, while the selected GARCH-family modification is EGARCH(1,1,1)-t. The EGARCH asymmetry parameter is not statistically significant, so there is no strong evidence of asymmetric volatility response in this portfolio. In-sample residual diagnostics and parameter stability checks favor the simpler GARCH(1,1)-t model as the more stable and parsimonious specification.
+
+Both selected models provide acceptable out-of-sample VaR coverage according to violation rates and Kupiec tests. EGARCH offers a marginal improvement at the 1 percent level in this sample, while both models are tied at the 5 percent level. Overall, the evidence supports cautious use of both models, but it does not justify a strong claim that EGARCH dominates GARCH.
+
+Finally, VaR evaluates the frequency of exceedances but not the severity of losses beyond the VaR threshold. Expected Shortfall would address tail-loss severity by measuring the average loss conditional on being in the tail, but it is outside the scope of this project.
+
+\end{document}
