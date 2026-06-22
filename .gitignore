@@ -1,0 +1,37 @@
+# Local secrets and configuration
+stooq_api_key.txt
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local build/download artifacts
+.tmp_tectonic/
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/report.zip
+report/FINAL*.pdf
+
+# Course/private notes kept out of the public CV repository
+project_defense_guide.md
+project_questions.md
+TSA_*.pdf
