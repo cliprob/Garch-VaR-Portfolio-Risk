@@ -9,3 +9,5 @@ yfinance
 nbformat
 jupyter
 notebook
+nbconvert
+pytest
