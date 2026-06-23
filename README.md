@@ -2,6 +2,12 @@
 
 This project estimates one-day Value-at-Risk (VaR) for an equally weighted multi-asset portfolio using GARCH-family volatility models. It was built as a time-series econometrics project and polished as a GitHub portfolio piece: the repository shows the full path from data collection and return construction to model selection, diagnostics, rolling VaR forecasts, and backtesting.
 
+## Portfolio Note
+
+This repository demonstrates a reproducible quant finance workflow for portfolio Value-at-Risk estimation using GARCH-family volatility models.
+
+The project is intentionally transparent: it shows data collection, calendar synchronization, return construction, model selection, diagnostics, rolling VaR forecasts, and backtesting rather than presenting VaR as a black-box number.
+
 ## Why This Project Exists
 
 Financial return series rarely behave like clean normal random variables. They show volatility clustering, heavy tails, and time-varying risk. This project demonstrates how those empirical facts can be handled with transparent Python modeling rather than a black-box risk number.
@@ -48,10 +54,16 @@ The simpler GARCH model is more stable and parsimonious in this sample. EGARCH p
 
 Both selected models produce acceptable out-of-sample VaR coverage under Kupiec tests, while still showing mild risk underestimation through slightly elevated violation counts.
 
+## Example Output
+
+![Out-of-sample 5% VaR backtest](report/figures/fig_oos_var_5pct.png)
+
 ## Repository Layout
 
 ```text
 .
+|-- .github/
+|   `-- workflows/ci.yml     # Python and Docker checks
 |-- data/
 |   |-- raw/                 # downloaded price files
 |   `-- processed/           # synchronized prices and return series
@@ -68,11 +80,59 @@ Both selected models produce acceptable out-of-sample VaR coverage under Kupiec 
 |   `-- generate_report_figures.py
 |-- src/
 |   `-- data_utils.py
+|-- tests/
+|   `-- test_data_utils.py
+|-- Dockerfile
+|-- Makefile
+|-- requirements-lock.txt
 |-- requirements.txt
 `-- README.md
 ```
 
-## Reproduce the Analysis
+## Reproducibility Quickstart
+
+### Local Python
+
+Python 3.11 is the Docker and CI baseline.
+
+```bash
+python -m pip install -r requirements.txt
+make check
+```
+
+For a fully pinned environment, install from the lockfile:
+
+```bash
+python -m pip install -r requirements-lock.txt
+make check
+```
+
+### Docker
+
+```bash
+docker build -t cliprob/garch-var-portfolio-risk:portfolio-check .
+docker run --rm cliprob/garch-var-portfolio-risk:portfolio-check make check
+```
+
+### Full notebook reproduction
+
+```bash
+make run-notebooks
+```
+
+The full notebook workflow may take longer because it performs time-series modeling and rolling VaR evaluation.
+
+## Engineering Additions
+
+This repository includes:
+
+- `Makefile` automation for checks, notebook execution, report figure generation, and Docker builds;
+- `Dockerfile` for environment-level reproducibility;
+- GitHub Actions CI for Python and Docker checks;
+- deterministic unit tests for data preparation utilities;
+- dependency lock support through `requirements-lock.txt`.
+
+## Reproduce the Analysis Manually
 
 Create and activate a virtual environment, then install dependencies:
 

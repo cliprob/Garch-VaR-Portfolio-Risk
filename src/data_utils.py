@@ -305,6 +305,9 @@ def compute_returns(
     log-return.
     """
 
+    if not asset_columns:
+        raise ValueError("At least one asset column is required.")
+
     if weights is None:
         weights_array = np.repeat(1 / len(asset_columns), len(asset_columns))
     else:
@@ -315,7 +318,9 @@ def compute_returns(
     if not np.isclose(weights_array.sum(), 1):
         raise ValueError("Portfolio weights must sum to 1.")
 
-    prices_only = prices[asset_columns]
+    prices_only = prices[asset_columns].apply(pd.to_numeric, errors="coerce")
+    if prices_only.isna().any().any() or (prices_only <= 0).any().any():
+        raise ValueError("Asset prices must be numeric and strictly positive.")
 
     asset_simple_returns = prices[["Date"]].copy()
     asset_simple_returns[asset_columns] = prices_only.pct_change()

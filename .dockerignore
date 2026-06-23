@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+env
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.ipynb_checkpoints
+.env
+.env.*
+stooq_api_key.txt
+project_defense_guide.md
+project_questions.md
+TSA_*.pdf
